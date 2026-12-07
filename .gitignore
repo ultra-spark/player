@@ -1,0 +1,11 @@
+chromium-profile/
+__pycache__/
+*.pyc
+*.log
+
+# Configuration propre à chaque appareil
+config.json
+player-asound.conf
+
+# Fichiers temporaires
+*.backup*

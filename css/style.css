@@ -1,0 +1,58 @@
+/* =============================================
+   MODALE CHANGELOG
+   ============================================= */
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+
+.modal-content {
+    width: 80%;
+    max-width: 900px;
+    max-height: 80vh;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+
+.modal-header h3 {
+    margin: 0;
+}
+
+
+.modal-close {
+    border: none;
+    background: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+
+#changelog-content {
+    margin: 0;
+    max-height: 65vh;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    font-family: monospace;
+}

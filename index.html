@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+<title>Player</title>
+
+<link
+    rel="stylesheet"
+    href="css/style.css">
+
+
+<script src="js/marked.min.js"></script>
+<script src="js/app.js"></script>
+
+
+</head>
+
+<body>
+
+
+<!-- =====================================
+     PLAYER
+     ===================================== -->
+
+<div class="panel">
+
+    <h2>Player</h2>
+
+    <p class="panel-description">
+        Configuration du Player.
+    </p>
+
+
+    <!-- URL DU CONTENU -->
+
+    <label>
+        URL du contenu
+    </label>
+
+    <input
+        id="player-url"
+        type="text"
+        placeholder="http://...">
+
+
+    <!-- SORTIE AUDIO -->
+
+    <label for="player-audio-output">
+        Sortie audio
+    </label>
+
+    <select id="player-audio-output">
+        <option value="">
+            Chargement des sorties audio...
+        </option>
+    </select>
+
+
+    <!-- DEVICE INFO -->
+
+    <label class="option">
+
+        <input
+            id="player-show-device-info"
+            type="checkbox">
+
+        <span>
+            Afficher Device Info
+        </span>
+
+    </label>
+
+
+
+ <!-- =================================
+         ENREGISTREMENT
+         ================================= -->
+
+    <div class="buttons">
+
+        <button
+            id="player-save"
+            class="primary">
+
+            <span class="material-icons">
+                save
+            </span>
+
+            Enregistrer
+
+        </button>
+
+    </div>
+
+
+
+
+
+
+    <!-- =================================
+         CACHE
+         ================================= -->
+
+    <div class="buttons">
+
+        <button
+            id="player-clear-cache">
+
+            <span class="material-icons">
+                delete_sweep
+            </span>
+
+            Vider le cache
+
+        </button>
+
+    </div>
+
+
+
+
+
+</div>
+
+
+<!-- =====================================
+     SERVICE
+     ===================================== -->
+
+<div class="panel">
+
+    <h2>Service</h2>
+
+    <p class="panel-description">
+        Gestion du service Player.
+    </p>
+
+
+    <!-- =================================
+         ETAT DU SERVICE
+         ================================= -->
+
+    <div class="service-status">
+
+        <span
+            id="service-status-led"
+            class="status-led unknown">
+        </span>
+
+        <span id="service-status-text">
+            État inconnu
+        </span>
+
+    </div>
+
+
+    <!-- =================================
+         CONTROLES DU SERVICE
+         ================================= -->
+
+    <div class="buttons">
+
+        <button
+            id="install-service"
+            class="primary">
+
+            <span class="material-icons">
+                download
+            </span>
+
+            Installer
+
+        </button>
+
+
+        <button
+            id="player-start">
+
+            <span class="material-icons">
+                play_arrow
+            </span>
+
+            Démarrer
+
+        </button>
+
+
+        <button
+            id="player-stop">
+
+            <span class="material-icons">
+                stop
+            </span>
+
+            Arrêter
+
+        </button>
+
+
+        <button
+            id="player-restart">
+
+            <span class="material-icons">
+                restart_alt
+            </span>
+
+            Redémarrer
+
+        </button>
+
+
+        <button
+            id="uninstall-service">
+
+            <span class="material-icons">
+                delete
+            </span>
+
+            Désinstaller
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+<div class="application-version">
+
+    Version <span id="player-version">...</span>
+
+    <a
+        href="#"
+        id="player-show-changelog"
+        style="display:block; margin-top:8px;">
+
+        Afficher le changelog
+
+    </a>
+
+</div>
+
+
+
+
+
+
+<div
+    id="player-changelog-modal"
+    class="modal"
+    style="display:none;">
+
+    <div class="modal-content">
+
+        <button
+            id="player-close-changelog"
+            class="modal-close">
+
+            <span class="material-icons">
+                close
+            </span>
+
+        </button>
+
+        <div
+            id="player-changelog-content">
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,15 @@
+[Unit]
+Description=Player Web
+After=graphical-session.target core.service
+Requires=core.service
+
+[Service]
+Type=simple
+
+ExecStart=%h/smart_device/applications/player/start-player.sh
+
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

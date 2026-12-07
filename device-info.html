@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+ name="viewport"
+ content="width=device-width, initial-scale=1.0">
+
+<title>Smart Device</title>
+
+<style>
+
+/* =========================================
+   PAGE
+   ========================================= */
+
+html,
+body {
+
+    margin: 0;
+    padding: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: #202225;
+
+    overflow: hidden;
+
+    font-family: Arial, sans-serif;
+
+}
+
+
+/* =========================================
+   CONTENEUR PRINCIPAL
+   ========================================= */
+
+.device-info {
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+}
+
+
+/* =========================================
+   ENCART INFORMATIONS
+   ========================================= */
+
+.info-panel {
+
+    min-width: 420px;
+
+    padding: 2.5vh 4vh;
+
+    background: rgba(30, 32, 35, 0.75);
+
+    border: none;
+
+    border-radius: 1.5vh;
+
+    box-sizing: border-box;
+
+    text-align: center;
+
+}
+
+
+/* =========================================
+   BLOC INFORMATION
+   ========================================= */
+
+.info-item {
+
+    padding: 1vh 0;
+
+    text-align: center;
+
+}
+
+
+/* =========================================
+   LABEL
+   ========================================= */
+
+.label {
+
+    color: #999da1;
+
+    font-size: 1.1vh;
+
+    font-weight: 600;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.15vh;
+
+    margin-bottom: 0.5vh;
+
+}
+
+
+/* =========================================
+   VALEUR
+   ========================================= */
+
+.value {
+
+    color: #f2f2f2;
+
+    font-size: 2vh;
+
+    font-weight: 400;
+
+    white-space: nowrap;
+
+}
+
+
+/* =========================================
+   URL DU CONTENU
+   ========================================= */
+
+.content-url {
+
+    font-size: 1.5vh;
+
+    white-space: normal;
+
+    word-break: break-all;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* =========================================
+   PAS DE RÉSEAU
+   ========================================= */
+
+.no-network {
+
+    color: #c9c9c9;
+
+}
+
+
+/* =========================================
+   PETIT ÉCRAN
+   ========================================= */
+
+@media (max-width: 900px) {
+
+    .info-panel {
+
+        min-width: 75%;
+
+        padding: 2.5vh 3vh;
+
+    }
+
+    .label {
+
+        font-size: 1.2vh;
+
+    }
+
+    .value {
+
+        font-size: 2vh;
+
+    }
+
+    .content-url {
+
+        font-size: 1.5vh;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="device-info">
+
+```
+<!-- =====================================
+     ENCART INFORMATIONS
+     ===================================== -->
+
+<div class="info-panel">
+
+
+    <!-- =================================
+         SMART DEVICE
+         ================================= -->
+
+    <div
+        id="smart_device-item"
+        class="info-item">
+
+        <div class="label">
+            Smart Device
+        </div>
+
+        <div
+            id="smart_device-name"
+            class="value">
+
+            ---
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================
+         SCREEN ID
+         ================================= -->
+
+    <div
+        id="screen-item"
+        class="info-item">
+
+        <div class="label">
+            Screen ID
+        </div>
+
+        <div
+            id="screen-id"
+            class="value">
+
+            ---
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================
+         ADRESSE IP
+         ================================= -->
+
+    <div class="info-item">
+
+        <div class="label">
+            Adresse IP
+        </div>
+
+        <div
+            id="screen-ip"
+            class="value">
+
+            ---
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================
+         CONTENU
+         ================================= -->
+
+    <div class="info-item">
+
+        <div class="label">
+            Contenu
+        </div>
+
+        <div
+            id="content-status"
+            class="value content-url">
+
+            ---
+
+        </div>
+
+    </div>
+
+
+</div>
+```
+
+</div>
+
+<script>
+
+
+// =========================================
+// RÉCUPÉRATION DE RETURN_URL
+// =========================================
+
+const params =
+    new URLSearchParams(
+        window.location.search
+    );
+
+
+const returnUrl =
+    params.get(
+        "return_url"
+    );
+
+
+// =========================================
+// RÉCUPÉRATION CONFIGURATION CORE
+// =========================================
+
+fetch("/api/config")
+
+
+.then(response => {
+
+    if (!response.ok) {
+
+        throw new Error(
+            "Erreur HTTP " +
+            response.status
+        );
+
+    }
+
+    return response.json();
+
+})
+
+
+.then(config => {
+
+
+    // =====================================
+    // SCREEN ID
+    // =====================================
+
+    const screenItem =
+        document.getElementById(
+            "screen-item"
+        );
+
+    const screenId =
+        document.getElementById(
+            "screen-id"
+        );
+
+
+    if (config.screen_id) {
+
+        screenId.textContent =
+            config.screen_id;
+
+    }
+    else {
+
+        screenItem.style.display =
+            "none";
+
+    }
+
+
+    // =====================================
+    // NOM DU SMART DEVICE
+    // =====================================
+
+    const smartDeviceItem =
+        document.getElementById(
+            "smart_device-item"
+        );
+
+    const smartDeviceName =
+        document.getElementById(
+            "smart_device-name"
+        );
+
+
+    if (config.smart_device_name) {
+
+        smartDeviceName.textContent =
+            config.smart_device_name;
+
+    }
+    else {
+
+        smartDeviceItem.style.display =
+            "none";
+
+    }
+
+
+    // =====================================
+    // ADRESSE IP
+    // =====================================
+
+    const screenIp =
+        document.getElementById(
+            "screen-ip"
+        );
+
+
+    if (
+        config.ip &&
+        !config.ip.startsWith("127.")
+    ) {
+
+        screenIp.textContent =
+            config.ip;
+
+    }
+    else {
+
+        screenIp.textContent =
+            "PAS DE RÉSEAU";
+
+        screenIp.classList.add(
+            "no-network"
+        );
+
+    }
+
+
+    // =====================================
+    // CONTENU / RETURN URL
+    // =====================================
+
+    const contentStatus =
+        document.getElementById(
+            "content-status"
+        );
+
+
+    if (
+        returnUrl &&
+        returnUrl.trim() !== ""
+    ) {
+
+        // Affichage de l'URL de retour
+
+        contentStatus.textContent =
+            returnUrl;
+
+
+        // =================================
+        // REDIRECTION APRÈS 10 SECONDES
+        // =================================
+
+        setTimeout(() => {
+
+            window.location.href =
+                returnUrl;
+
+        }, 10000);
+
+    }
+    else {
+
+        contentStatus.textContent =
+            "PAS DE CONTENU";
+
+    }
+
+
+})
+
+
+.catch(error => {
+
+
+    // =====================================
+    // ERREUR CONFIGURATION
+    // =====================================
+
+    console.error(
+        "Erreur récupération configuration :",
+        error
+    );
+
+
+    // =====================================
+    // IP
+    // =====================================
+
+    const screenIp =
+        document.getElementById(
+            "screen-ip"
+        );
+
+
+    screenIp.textContent =
+        "PAS DE RÉSEAU";
+
+
+    screenIp.classList.add(
+        "no-network"
+    );
+
+
+    // =====================================
+    // CONTENU
+    // =====================================
+
+    const contentStatus =
+        document.getElementById(
+            "content-status"
+        );
+
+
+    if (
+        returnUrl &&
+        returnUrl.trim() !== ""
+    ) {
+
+        contentStatus.textContent =
+            returnUrl;
+
+    }
+    else {
+
+        contentStatus.textContent =
+            "PAS DE CONTENU";
+
+    }
+
+});
+
+
+</script>
+
+</body>
+
+</html>
