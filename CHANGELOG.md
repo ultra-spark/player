@@ -1,25 +1,19 @@
 ## [1.0.4]
 
-### API
-* Amélioration de l'action `set-url` pour modifier l'URL du Player depuis une application externe.
-* Enregistrement de la nouvelle URL dans `config.json`.
-* Navigation directe de Chromium via CDP, sans redémarrage normal du Player.
-* Normalisation automatique des URL.
-* Redémarrage automatique du Player si la navigation CDP échoue.
-
-### Démarrage
-* Activation du débogage distant Chromium sur localhost pour permettre la navigation CDP.
+**API**
+* Amélioration de `set-url` : changement d'URL sans redémarrage du Player grâce à CDP.
+* Enregistrement automatique de la nouvelle URL dans `config.json`.
+* Redémarrage automatique du Player si le changement échoue.
 
 ## [1.0.3]
 
-### API
-
-* Ajout de l'action `set-url` : modification de l'URL dans config.json et redémarrage automatique du Player.
+**API**
+* Ajout de `set-url` : changement d'URL avec redémarrage automatique du Player.
 
 
 ## [1.0.2]
 
-### Audio
+**Audio**
 
 * Ajout de la sélection de la sortie audio.
 * Récupération des sorties disponibles via l'API Core.
