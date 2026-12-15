@@ -256,6 +256,7 @@ Les actions disponibles sont :
 
 ```text
 config
+set-url
 restart
 start
 stop
@@ -294,7 +295,42 @@ save_config(data)
 
 ---
 
-# 8. API `restart`
+# 8. API `set-url`
+
+## Objectif
+
+Permet de modifier l'URL du Player depuis une application externe sans redemarrer normalement le service.
+
+## Requete
+
+POST /api/applications/player/set-url
+
+Corps JSON :
+
+    {"url": "https://monsite.fr"}
+
+## Exemple de changement d URL
+
+URL actuelle : https://ancien-site.fr
+
+Nouvelle URL : https://nouveau-site.fr
+
+Commande :
+
+```bash
+curl -X POST "http://192.168.4.194:8080/api/applications/player/set-url" \
+  -H "Content-Type: application/json" \
+  -d '{"url":"https://nouveau-site.fr"}'
+```
+
+L API enregistre la nouvelle URL dans config.json puis tente une navigation directe via CDP. Si cette navigation echoue, player.service est redemarre automatiquement.
+
+Le Player demarre ensuite sur :
+
+    https://nouveau-site.fr
+
+---
+# 9. API `restart`
 
 ```text
 POST /api/applications/player/restart
@@ -314,7 +350,7 @@ systemctl --user restart player.service
 
 ---
 
-# 9. API `start`
+# 10. API `start`
 
 ```text
 POST /api/applications/player/start
@@ -328,7 +364,7 @@ systemctl --user start player.service
 
 ---
 
-# 10. API `stop`
+# 11. API `stop`
 
 ```text
 POST /api/applications/player/stop
@@ -348,7 +384,7 @@ Active: inactive (dead)
 
 ---
 
-# 11. API `clear-cache`
+# 12. API `clear-cache`
 
 ```text
 POST /api/applications/player/clear-cache
@@ -377,7 +413,7 @@ applications/player/chromium-profile/
 
 ---
 
-# 12. Tests API avec curl
+# 13. Tests API avec curl
 
 Les appels peuvent être testés directement depuis le Smart Device.
 
@@ -417,7 +453,7 @@ http://127.0.0.1:8080/api/applications/player/clear-cache
 
 ---
 
-# 13. Rôle du Core
+# 14. Rôle du Core
 
 Le fichier :
 
@@ -475,7 +511,7 @@ C'est le `server.py` de l'application qui décide quoi faire.
 
 ---
 
-# 14. Routes génériques des fichiers
+# 15. Routes génériques des fichiers
 
 Le Core sert également les fichiers des applications.
 
@@ -519,7 +555,6 @@ Le même mécanisme fonctionne pour toutes les applications :
 
 ```text
 applications/player/
-applications/photobooth/
 applications/autre_application/
 ```
 
@@ -527,7 +562,7 @@ Le Core n'a pas besoin de connaître leur contenu.
 
 ---
 
-# 15. Service systemd
+# 16. Service systemd
 
 Le Player est lancé par :
 
@@ -571,7 +606,7 @@ qui lance ensuite Chromium.
 
 ---
 
-# 16. Chaîne complète de fonctionnement
+# 17. Chaîne complète de fonctionnement
 
 Au démarrage du Smart Device :
 
@@ -612,7 +647,7 @@ config.json
 
 ---
 
-# 17. Principe important
+# 18. Principe important
 
 Le Player est une **application autonome**.
 
@@ -638,19 +673,3 @@ gestion du service Player
 
 Cela permet d'ajouter d'autres applications sans modifier la logique spécifique du Core.
 
-Exemple :
-
-```text
-applications/
-│
-├── player/
-│   └── server.py
-│
-├── photobooth/
-│   └── server.py
-│
-└── autre_application/
-    └── server.py
-```
-
-Chaque application peut avoir ses propres actions API, indépendamment des autres.
